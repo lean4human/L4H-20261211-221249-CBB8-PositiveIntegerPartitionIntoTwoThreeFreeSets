@@ -1,0 +1,94 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Do there exist two $3$-free sets $A$ and $B$ such that\n$$\nA \\cup B = \\mathbb{Z}_{>0}\n\\qquad\\text{and}\\qquad\nA \\cap B = \\varnothing?\n$$",
+      "id": "partition",
+      "lean_fragment": "∃ A B : Set ℕ,\n    Disjoint A B ∧ A ∪ B = Set.Ioi (0 : ℕ) ∧ threeFree A ∧ threeFree B",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "where $I$ is a finite initial segment of the nonnegative integers or all of the nonnegative integers",
+      "id": "enumeration-domain",
+      "lean_fragment": "∃ I : Set ℕ,\n      (∀ i j : ℕ, i < j → j ∈ I → i ∈ I)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A set $S \\subseteq \\mathbb{Z}_{>0}$ is $3$-free if it has a bijective enumeration $p \\colon I \\to S$",
+      "id": "enumeration-bijection",
+      "lean_fragment": "∃ p : I → ℕ,\n        Function.Injective p ∧ Set.range p = S",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\np(i)+p(k) \\ne 2p(j) \\qquad \\text{for all } i,j,k\\in I \\text{ with } i<j<k.\n$$\nThe indices specify a subsequence. The condition covers both increasing and decreasing arithmetic progressions.",
+      "id": "progression-subsequence",
+      "lean_fragment": "∀ i j k : I, (i : ℕ) < (j : ℕ) → (j : ℕ) < (k : ℕ) →\n            p i + p k ≠ 2 * p j",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-c54889e2ef173c774516fd531285d2ca1d12c2c0",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target states existence of the disjoint partition and requires a bijective progression-avoiding enumeration of each part. Each listing may be finite or infinite according to the size of its part.",
+      "credit": "LeSaulnier and Vijay credit Paul Erdős and Ronald L. Graham with the partition question and cite their 1980 monograph. They restate the question and give the definition of a three-free set, following Sharma.",
+      "motivation": "The question asks whether all positive integers can be split into two classes that each admit a complete listing avoiding three-term arithmetic progressions as subsequences. It connects the choice of the partition with the order of each listing.",
+      "statement": "Do there exist two $3$-free sets $A$ and $B$ such that\n$$\nA \\cup B = \\mathbb{Z}_{>0}\n\\qquad\\text{and}\\qquad\nA \\cap B = \\varnothing?\n$$",
+      "title": "Can the positive integers be partitioned into two three-free sets?"
+    },
+    "zh": {
+      "contribution": "Lean 目标表达两个互不相交的分部的存在性，并要求每部都有一个避开三项等差子序列的双射枚举。下标范围允许按该部的大小采用有限初始段或全体自然数。",
+      "credit": "勒索尔尼耶和维贾伊将划分问题归于保罗·埃尔德什和罗纳德·格雷厄姆，并引其一九八〇年专著。两位论文作者重述该问题，并沿用沙尔马的定义说明何为三自由集。",
+      "motivation": "这个问题询问能否把全体正整数划分为两部，使每部都存在一个完整的列举，避开所有三项等差子序列。它同时涉及如何划分正整数与如何为每部选择列举顺序。",
+      "statement": "是否存在两个三自由集 $A$ 和 $B$，满足\n$$\nA \\cup B = \\mathbb{Z}_{>0}\n\\qquad\\text{且}\\qquad\nA \\cap B = \\varnothing?\n$$",
+      "title": "正整数能否划分为两个三自由集？"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-221249-CBB8-PositiveIntegerPartitionIntoTwoThreeFreeSets",
+  "review_scope": {
+    "boundary_cases": "The finite initial segments include the empty segment. A short enumeration has no strictly ordered index triple. If either part is empty, the other is the full positive integers, which page two says cannot be enumerated three-free.",
+    "correspondence": {
+      "conclusion": "The target asserts the existence of two disjoint subsets covering the positive integers, each satisfying the three-free enumeration condition.",
+      "correspondence": "The strict upper interval above zero gives the positive naturals, the union and disjointness express the partition, and injectivity with exact range makes each local enumeration bijective onto its part.",
+      "definitions": "Page three defines freedom by the existence of a permutation avoiding arithmetic progressions as subsequences. Specializing the length to three gives the midpoint test for each increasing index triple.",
+      "hypotheses": "The entire ambient set consists of positive integers. Each part uses its own complete enumeration, indexed by a finite initial segment of the naturals or by all naturals.",
+      "reviewer": "site-review-IYLfEoFT_8nO9b2yk0WAix3HPCYyQSenRyoYvS9haJg",
+      "scope": "The frozen proposition is the existential question attributed to Erdős and Graham. The same paragraph separately gives a sufficient density criterion for a negative answer and poses density conjectures.",
+      "source_statement": "The first sentence of the final paragraph of page four restates the independently posed Erdős–Graham question about partitioning the positive integers into two three-free sets."
+    },
+    "dependencies": "The frozen file imports Mathlib and defines the proposition with ordinary sets, functions and natural-number arithmetic. Its statement is independent of the density results.",
+    "domains": "The two parts are sets of natural numbers with positivity forced by their union. The index sets are downward closed in the nonnegative integers, and the enumerated values belong to their specified part.",
+    "nonvacuity": "The union equality requires coverage of every positive integer, and each range equality requires complete coverage of its part by one enumeration. At least one enumeration has infinite range.",
+    "preparer": "site-publication-c54889e2ef173c774516fd531285d2ca1d12c2c0",
+    "reviewer": "site-review-IYLfEoFT_8nO9b2yk0WAix3HPCYyQSenRyoYvS9haJg",
+    "source_sha256": "b3b3802fe79c20a76be1b97c6fc89eaa20cf94958213a3021665b899530d48a0",
+    "target_digest": "9ba26e7b66208819fc98417f196f4decc495d960fe9806e927f1c49eb1fd38b7"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős",
+      "Ronald L. Graham"
+    ],
+    "locator": "In On Permutations Avoiding Arithmetic Progressions, page four, opening sentence of the last paragraph before the references. The definition is on page three before Theorem Three.",
+    "path": "README.md",
+    "prior_credit": "Paul Erdős and Ronald L. Graham are credited with posing the problem. Timothy D. LeSaulnier and Sujith Vijay cite their monograph and give the definition used in the statement.",
+    "revision": "c54889e2ef173c774516fd531285d2ca1d12c2c0",
+    "sha256": "b3b3802fe79c20a76be1b97c6fc89eaa20cf94958213a3021665b899530d48a0"
+  },
+  "source_digest": "b3b3802fe79c20a76be1b97c6fc89eaa20cf94958213a3021665b899530d48a0",
+  "sources": {
+    "README.md": {
+      "sha256": "b3b3802fe79c20a76be1b97c6fc89eaa20cf94958213a3021665b899530d48a0"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let threeFree : Set ℕ → Prop := fun S =>\n    ∃ I : Set ℕ,\n      (∀ i j : ℕ, i < j → j ∈ I → i ∈ I) ∧\n      ∃ p : I → ℕ,\n        Function.Injective p ∧ Set.range p = S ∧\n          ∀ i j k : I, (i : ℕ) < (j : ℕ) → (j : ℕ) < (k : ℕ) →\n            p i + p k ≠ 2 * p j\n  ∃ A B : Set ℕ,\n    Disjoint A B ∧ A ∪ B = Set.Ioi (0 : ℕ) ∧ threeFree A ∧ threeFree B\n",
+    "state": "preparing",
+    "target_digest": "9ba26e7b66208819fc98417f196f4decc495d960fe9806e927f1c49eb1fd38b7"
+  },
+  "target_id": "proposition"
+}

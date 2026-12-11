@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "With one empty part the other equals the positive integers. Page two records that every enumeration of all positive integers contains a three-term progression.",
+      "clause": "partition",
+      "conclusion": "A witness must give the two disjoint parts covering every positive integer, together with an admissible enumeration for each part.",
+      "definitions": "The conjunction of disjointness and exact union with the strict upper interval above zero expresses a partition of all positive naturals.",
+      "dependencies": "Mathlib supplies sets, disjointness and the strict interval. The local three-free predicate supplies the separate enumeration conditions.",
+      "hypotheses": "Both parts inherit positivity from the union equality. The partition and enumeration witnesses may be chosen freely subject to the stated constraints.",
+      "nonvacuity": "The conjunction requires both coverage of the infinite ambient set and avoidance within each part, so two finite parts fail to cover the ambient set.",
+      "quantifiers": "There exist two sets, each of which must admit its own progression-avoiding enumeration.",
+      "scope_and_credit": "Page four explicitly attributes this existential partition question to Erdős and Graham, citing their monograph as reference two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The least missing index can be zero, allowing the empty listing, and the full index set allows an infinite listing.",
+      "clause": "enumeration-domain",
+      "conclusion": "The code permits each part to use the initial index domain corresponding to its finite or infinite complete listing.",
+      "definitions": "A proper downward closed subset of the naturals ends before its least missing index. A downward closed subset can also be the full index set.",
+      "dependencies": "This uses the order on natural numbers and its well ordering to identify the two possible kinds of index set.",
+      "hypotheses": "The cardinality of each part determines the cardinality of the possible index set for its complete enumeration.",
+      "nonvacuity": "The accompanying exact range condition forces a nonempty index set for a nonempty part, and an infinite index set for an infinite part.",
+      "quantifiers": "For each part, there exists a set of natural indices closed under passing to every smaller index.",
+      "scope_and_credit": "This is the index domain for a permutation of an integer set in the definition on page three, as specialized to a part of the partition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The function on the empty domain can list only the empty part. For a finite domain each element still occupies precisely one position.",
+      "clause": "enumeration-bijection",
+      "conclusion": "An enumeration satisfying these conditions lists every element of the part exactly once, as required for a permutation.",
+      "definitions": "Function injectivity makes entries unique, and equality of its range with the part makes the enumeration onto that part.",
+      "dependencies": "The clause uses the Mathlib notions of function injectivity and set range, with the previously quantified index set as domain.",
+      "hypotheses": "The function returns natural numbers, with its exact range required to equal the corresponding part of the strict positive interval.",
+      "nonvacuity": "A proper sublisting of a nonempty part fails the exact range condition even when that sublisting avoids arithmetic progressions.",
+      "quantifiers": "Each part admits a single function on its index set, with exactly one index mapping to each element of the part.",
+      "scope_and_credit": "The word permutation in the preprint’s page-three definition is realized as a complete listing of the part without repeated elements.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Strict index inequalities permit gaps and exclude repeated positions. A domain with fewer than three positions has no such triple.",
+      "clause": "progression-subsequence",
+      "conclusion": "The inequality excludes all three-term arithmetic progressions that appear in the order of the enumeration, including across gaps.",
+      "definitions": "Three distinct listed values form an arithmetic progression in their listed order exactly when the endpoints sum to twice the middle value.",
+      "dependencies": "The condition uses natural addition and multiplication. The midpoint form expresses both numerical directions without subtraction.",
+      "hypotheses": "Injectivity gives distinct values at distinct indices. The midpoint equality can describe a progression with either sign of the common difference.",
+      "nonvacuity": "The quantification tests every triple of the single complete enumeration chosen for that part, so a forbidden triple anywhere invalidates that listing.",
+      "quantifiers": "For every triple of indices in the chosen domain, the inequality is required whenever the indices are strictly increasing.",
+      "scope_and_credit": "This specializes the definition on page three to length three. Page three’s proof explicitly discusses decreasing as well as increasing progressions.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "5089f689f6261693391842681ec19391b271d4d807d8abca5f7996334442e7fb",
+  "repository": "lean4human/L4H-20261211-221249-CBB8-PositiveIntegerPartitionIntoTwoThreeFreeSets",
+  "reviewer_operation": "site-review-IYLfEoFT_8nO9b2yk0WAix3HPCYyQSenRyoYvS9haJg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Page four poses the existence of a partition of the positive integers into two three-free parts. The frozen manuscript and Lean target express exactly this existence, with total coverage, disjointness and a separate complete enumeration of each part. The index domains capture finite and infinite permutations, and every increasing index triple must avoid the midpoint equality. Page three supplies the permutation definition. The subsequent sufficient density condition and density conjectures address separate statements.",
+  "source_digest": "b3b3802fe79c20a76be1b97c6fc89eaa20cf94958213a3021665b899530d48a0",
+  "target_id": "proposition"
+}

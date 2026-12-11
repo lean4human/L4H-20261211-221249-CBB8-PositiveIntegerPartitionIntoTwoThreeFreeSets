@@ -24,6 +24,30 @@
           "value": "询问能否用两个互不相交的集合覆盖全体正整数，并使每个集合都能逐个列出且避开所有三项等差子序列。"
         }
       },
+      "review": {
+        "boundary_cases": "The finite initial segments include the empty segment. A short enumeration has no strictly ordered index triple. If either part is empty, the other is the full positive integers, which page two says cannot be enumerated three-free.",
+        "correspondence": {
+          "conclusion": "The target asserts the existence of two disjoint subsets covering the positive integers, each satisfying the three-free enumeration condition.",
+          "correspondence": "The strict upper interval above zero gives the positive naturals, the union and disjointness express the partition, and injectivity with exact range makes each local enumeration bijective onto its part.",
+          "definitions": "Page three defines freedom by the existence of a permutation avoiding arithmetic progressions as subsequences. Specializing the length to three gives the midpoint test for each increasing index triple.",
+          "hypotheses": "The entire ambient set consists of positive integers. Each part uses its own complete enumeration, indexed by a finite initial segment of the naturals or by all naturals.",
+          "reviewer": "site-review-IYLfEoFT_8nO9b2yk0WAix3HPCYyQSenRyoYvS9haJg",
+          "scope": "The frozen proposition is the existential question attributed to Erdős and Graham. The same paragraph separately gives a sufficient density criterion for a negative answer and poses density conjectures.",
+          "source_statement": "The first sentence of the final paragraph of page four restates the independently posed Erdős–Graham question about partitioning the positive integers into two three-free sets."
+        },
+        "dependencies": "The frozen file imports Mathlib and defines the proposition with ordinary sets, functions and natural-number arithmetic. Its statement is independent of the density results.",
+        "domains": "The two parts are sets of natural numbers with positivity forced by their union. The index sets are downward closed in the nonnegative integers, and the enumerated values belong to their specified part.",
+        "evidence": {
+          "audit_sha256": "8b2a1b31c3c294e87baf22c23c275c286503581a05485d39392963868f007ba5",
+          "owner_pull_request": 1,
+          "proposal_sha256": "5089f689f6261693391842681ec19391b271d4d807d8abca5f7996334442e7fb"
+        },
+        "nonvacuity": "The union equality requires coverage of every positive integer, and each range equality requires complete coverage of its part by one enumeration. At least one enumeration has infinite range.",
+        "preparer": "site-publication-c54889e2ef173c774516fd531285d2ca1d12c2c0",
+        "reviewer": "site-review-IYLfEoFT_8nO9b2yk0WAix3HPCYyQSenRyoYvS9haJg",
+        "source_sha256": "b3b3802fe79c20a76be1b97c6fc89eaa20cf94958213a3021665b899530d48a0",
+        "target_digest": "9ba26e7b66208819fc98417f196f4decc495d960fe9806e927f1c49eb1fd38b7"
+      },
       "source": {
         "authors": [
           "Paul Erdős",
@@ -35,7 +59,7 @@
         "revision": "c54889e2ef173c774516fd531285d2ca1d12c2c0",
         "sha256": "b3b3802fe79c20a76be1b97c6fc89eaa20cf94958213a3021665b899530d48a0"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "9ba26e7b66208819fc98417f196f4decc495d960fe9806e927f1c49eb1fd38b7"
     }
   }
