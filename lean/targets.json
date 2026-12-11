@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-221249-CBB8-PositiveIntegerPartitionIntoTwoThreeFreeSets",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Do there exist two $3$-free sets $A$ and $B$ such that\n$$\nA \\cup B = \\mathbb{Z}_{>0}\n\\qquad\\text{and}\\qquad\nA \\cap B = \\varnothing?\n$$",
+          "title": "Can the positive integers be partitioned into two three-free sets?",
+          "value": "Asks whether all positive integers can be covered by two disjoint sets, each admitting an enumeration that avoids every three-term arithmetic progression as a subsequence."
+        },
+        "zh": {
+          "statement": "是否存在两个三自由集 $A$ 和 $B$，满足\n$$\nA \\cup B = \\mathbb{Z}_{>0}\n\\qquad\\text{且}\\qquad\nA \\cap B = \\varnothing?\n$$",
+          "title": "正整数能否划分为两个三自由集？",
+          "value": "询问能否用两个互不相交的集合覆盖全体正整数，并使每个集合都能逐个列出且避开所有三项等差子序列。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős",
+          "Ronald L. Graham"
+        ],
+        "locator": "In On Permutations Avoiding Arithmetic Progressions, page four, opening sentence of the last paragraph before the references. The definition is on page three before Theorem Three.",
+        "path": "README.md",
+        "prior_credit": "Paul Erdős and Ronald L. Graham are credited with posing the problem. Timothy D. LeSaulnier and Sujith Vijay cite their monograph and give the definition used in the statement.",
+        "revision": "c54889e2ef173c774516fd531285d2ca1d12c2c0",
+        "sha256": "b3b3802fe79c20a76be1b97c6fc89eaa20cf94958213a3021665b899530d48a0"
+      },
+      "state": "preparing",
+      "target_digest": "9ba26e7b66208819fc98417f196f4decc495d960fe9806e927f1c49eb1fd38b7"
+    }
+  }
 }
